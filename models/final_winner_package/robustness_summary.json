@@ -1,0 +1,247 @@
+{
+  "experiment": "robustness_validation",
+  "candidate": "baseline_locked_raw",
+  "model": "CatBoost",
+  "feature_set": "hybrid_regime_keep_location_plus_core",
+  "feature_count": 68,
+  "selection_threshold": 0.5800000000000003,
+  "validation_metrics": {
+    "threshold": 0.5800000000000003,
+    "roc_auc": 0.9050491108154216,
+    "accuracy": 0.8621395514417942,
+    "f1": 0.6704255319148936,
+    "precision": 0.6585161964472309,
+    "recall": 0.6827735644637053
+  },
+  "holdout_metrics": {
+    "roc_auc": 0.9016292604310554,
+    "accuracy": 0.8476861238572903,
+    "f1": 0.6852859032779656,
+    "precision": 0.6301703163017032,
+    "recall": 0.7509664948453608
+  },
+  "rolling_windows": {
+    "split_count": 4,
+    "mean_test_f1": 0.6800086129901446,
+    "std_test_f1": 0.008497473955343268,
+    "mean_test_roc_auc": 0.9037168761392996,
+    "std_test_roc_auc": 0.003542347515255837,
+    "min_test_f1": 0.67247565351102,
+    "max_test_f1": 0.6944321370550879
+  },
+  "segment_summaries": {
+    "location": {
+      "eligible_segment_count": 49,
+      "mean_f1": 0.6758222117663194,
+      "std_f1": 0.05948787492146461,
+      "mean_roc_auc": 0.8976660969159302,
+      "std_roc_auc": 0.0279447207189447,
+      "top_segments": [
+        {
+          "segment_value": "Witchcliffe",
+          "climate_regime": "Winter dominant",
+          "support": 576,
+          "event_rate": 0.2847222222222222,
+          "roc_auc": 0.9408743784039781,
+          "f1": 0.7799442896935933,
+          "precision": 0.717948717948718,
+          "recall": 0.8536585365853658
+        },
+        {
+          "segment_value": "Walpole",
+          "climate_regime": "Winter dominant",
+          "support": 554,
+          "event_rate": 0.35379061371841153,
+          "roc_auc": 0.9060967962604037,
+          "f1": 0.7651331719128329,
+          "precision": 0.728110599078341,
+          "recall": 0.8061224489795918
+        },
+        {
+          "segment_value": "Darwin",
+          "climate_regime": "Summer dominant",
+          "support": 592,
+          "event_rate": 0.31925675675675674,
+          "roc_auc": 0.9109850722753948,
+          "f1": 0.7576470588235295,
+          "precision": 0.6822033898305084,
+          "recall": 0.8518518518518519
+        }
+      ],
+      "bottom_segments": [
+        {
+          "segment_value": "AliceSprings",
+          "climate_regime": "Arid",
+          "support": 578,
+          "event_rate": 0.09342560553633218,
+          "roc_auc": 0.891080011309019,
+          "f1": 0.5046728971962616,
+          "precision": 0.5094339622641509,
+          "recall": 0.5
+        },
+        {
+          "segment_value": "Woomera",
+          "climate_regime": "Arid",
+          "support": 581,
+          "event_rate": 0.07056798623063683,
+          "roc_auc": 0.9103884372177055,
+          "f1": 0.5376344086021505,
+          "precision": 0.4807692307692308,
+          "recall": 0.6097560975609756
+        },
+        {
+          "segment_value": "Townsville",
+          "climate_regime": "Summer dominant",
+          "support": 582,
+          "event_rate": 0.17525773195876287,
+          "roc_auc": 0.8413807189542484,
+          "f1": 0.5700934579439252,
+          "precision": 0.5446428571428571,
+          "recall": 0.5980392156862745
+        }
+      ]
+    },
+    "season": {
+      "eligible_segment_count": 4,
+      "mean_f1": 0.6844424995724685,
+      "std_f1": 0.032387365143324284,
+      "mean_roc_auc": 0.9007966639932758,
+      "std_roc_auc": 0.010419388338448817,
+      "top_segments": [
+        {
+          "segment_value": "Winter",
+          "support": 5657,
+          "event_rate": 0.27328972953862474,
+          "roc_auc": 0.9167023569428313,
+          "f1": 0.7335459553493766,
+          "precision": 0.6647398843930635,
+          "recall": 0.8182406209573092
+        },
+        {
+          "segment_value": "Autumn",
+          "support": 8766,
+          "event_rate": 0.21263974446725986,
+          "roc_auc": 0.9035270612610888,
+          "f1": 0.6877431906614786,
+          "precision": 0.6290035587188612,
+          "recall": 0.7585836909871244
+        },
+        {
+          "segment_value": "Spring",
+          "support": 5260,
+          "event_rate": 0.2220532319391635,
+          "roc_auc": 0.8917583925869388,
+          "f1": 0.6723935962514642,
+          "precision": 0.6180904522613065,
+          "recall": 0.7371575342465754
+        }
+      ],
+      "bottom_segments": [
+        {
+          "segment_value": "Summer",
+          "support": 8430,
+          "event_rate": 0.1933570581257414,
+          "roc_auc": 0.8911988451822447,
+          "f1": 0.6440872560275546,
+          "precision": 0.6051779935275081,
+          "recall": 0.6883435582822086
+        },
+        {
+          "segment_value": "Spring",
+          "support": 5260,
+          "event_rate": 0.2220532319391635,
+          "roc_auc": 0.8917583925869388,
+          "f1": 0.6723935962514642,
+          "precision": 0.6180904522613065,
+          "recall": 0.7371575342465754
+        },
+        {
+          "segment_value": "Autumn",
+          "support": 8766,
+          "event_rate": 0.21263974446725986,
+          "roc_auc": 0.9035270612610888,
+          "f1": 0.6877431906614786,
+          "precision": 0.6290035587188612,
+          "recall": 0.7585836909871244
+        }
+      ]
+    },
+    "climate_regime": {
+      "eligible_segment_count": 6,
+      "mean_f1": 0.6791638325941176,
+      "std_f1": 0.044620900043318514,
+      "mean_roc_auc": 0.9006136203910984,
+      "std_roc_auc": 0.018790051808274037,
+      "top_segments": [
+        {
+          "segment_value": "Winter dominant",
+          "support": 3457,
+          "event_rate": 0.24732426959791726,
+          "roc_auc": 0.9266807808658208,
+          "f1": 0.7494432071269488,
+          "precision": 0.7151965993623804,
+          "recall": 0.7871345029239766
+        },
+        {
+          "segment_value": "Winter",
+          "support": 6455,
+          "event_rate": 0.24353214562354764,
+          "roc_auc": 0.9089358938082428,
+          "f1": 0.7157151265450264,
+          "precision": 0.6659364731653888,
+          "recall": 0.7735368956743003
+        },
+        {
+          "segment_value": "Summer dominant",
+          "support": 2271,
+          "event_rate": 0.2624394539850286,
+          "roc_auc": 0.882827807272363,
+          "f1": 0.6844106463878327,
+          "precision": 0.6258692628650904,
+          "recall": 0.7550335570469798
+        }
+      ],
+      "bottom_segments": [
+        {
+          "segment_value": "Arid",
+          "support": 2900,
+          "event_rate": 0.10344827586206896,
+          "roc_auc": 0.9199089743589743,
+          "f1": 0.610738255033557,
+          "precision": 0.6148648648648649,
+          "recall": 0.6066666666666667
+        },
+        {
+          "segment_value": "Summer",
+          "support": 2200,
+          "event_rate": 0.22590909090909092,
+          "roc_auc": 0.8783848126929515,
+          "f1": 0.6552609067579127,
+          "precision": 0.5699404761904762,
+          "recall": 0.7706237424547284
+        },
+        {
+          "segment_value": "Uniform",
+          "support": 10830,
+          "event_rate": 0.22049861495844875,
+          "roc_auc": 0.8869434533482384,
+          "f1": 0.6594148537134283,
+          "precision": 0.5971467391304348,
+          "recall": 0.7361809045226131
+        }
+      ]
+    }
+  },
+  "paths": {
+    "notes": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\robustness_notes.md",
+    "holdout_predictions": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\robustness_holdout_predictions.csv",
+    "rolling_results": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\robustness_time_windows.csv",
+    "location_results": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\robustness_by_location.csv",
+    "season_results": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\robustness_by_season.csv",
+    "climate_regime_results": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\robustness_by_climate_regime.csv",
+    "rolling_figure": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_63_robustness_time_windows.png",
+    "season_figure": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_64_robustness_by_season.png",
+    "climate_regime_figure": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_65_robustness_by_climate_regime.png",
+    "location_figure": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_66_robustness_by_location.png"
+  }
+}

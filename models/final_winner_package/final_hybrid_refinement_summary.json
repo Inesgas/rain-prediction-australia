@@ -1,0 +1,170 @@
+{
+  "experiment": "final_hybrid_refinement",
+  "selection_basis": "validation_first_plus_time_aware_calibration_check",
+  "notes_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\notes.md",
+  "results_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\final_hybrid_refinement_results.csv",
+  "baseline_threshold_profiles_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\baseline_threshold_profiles.csv",
+  "baseline_threshold_curve_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\baseline_threshold_curve.csv",
+  "retune_trials_path": null,
+  "baseline_params": {
+    "bagging_temperature": 0.15599452033620265,
+    "depth": 8,
+    "iterations": 400,
+    "l2_leaf_reg": 5.190609389379256,
+    "learning_rate": 0.05107988650278712,
+    "random_strength": 0.31203728088487304
+  },
+  "retuned_params": {
+    "iterations": 400,
+    "depth": 9,
+    "learning_rate": 0.05517397349623406,
+    "l2_leaf_reg": 5.59195090518222,
+    "random_strength": 0.31203728088487304,
+    "bagging_temperature": 0.15599452033620265
+  },
+  "baseline_result": {
+    "candidate": "baseline_locked_raw",
+    "variant_family": "raw",
+    "feature_count": 68,
+    "selection_support": 22472,
+    "selection_scheme": "validation_block",
+    "selection_threshold": 0.5800000000000003,
+    "selection_roc_auc": 0.9050491108154216,
+    "selection_f1": 0.6704255319148936,
+    "selection_precision": 0.6585161964472309,
+    "selection_recall": 0.6827735644637053,
+    "test_support": 28113,
+    "test_roc_auc": 0.9016292604310554,
+    "test_f1": 0.6852859032779656,
+    "test_precision": 0.6301703163017032,
+    "test_recall": 0.7509664948453608,
+    "params": "{\"bagging_temperature\": 0.15599452033620265, \"depth\": 8, \"iterations\": 400, \"l2_leaf_reg\": 5.190609389379256, \"learning_rate\": 0.05107988650278712, \"random_strength\": 0.31203728088487304}",
+    "feature_names": "[\"location\", \"min_temp\", \"max_temp\", \"rainfall\", \"evaporation\", \"sunshine\", \"wind_gust_speed\", \"wind_speed_9am\", \"wind_speed_3pm\", \"humidity_9am\", \"humidity_3pm\", \"pressure_9am\", \"pressure_3pm\", \"cloud_9am\", \"cloud_3pm\", \"temp_9am\", \"temp_3pm\", \"rain_today\", \"lat\", \"lon\", \"elevation\", \"month\", \"day\", \"year\", \"rainfall_missing_hybrid\", \"evaporation_missing_hybrid\", \"sunshine_missing_hybrid\", \"cloud_9am_missing_hybrid\", \"cloud_3pm_missing_hybrid\", \"pressure_3pm_missing_hybrid\", \"humidity_3pm_missing_hybrid\", \"humidity_9am_bin\", \"pressure_9am_bin\", \"temp_9am_bin\", \"temp_day_diff\", \"humidity_day_diff\", \"pressure_day_diff\", \"dewpoint_9am\", \"dewpoint_spread_9am\", \"dewpoint_3pm\", \"dewpoint_spread_3pm\", \"year_cycle_sin\", \"year_cycle_cos\", \"wind_dir_9am_x\", \"wind_dir_9am_y\", \"wind_dir_3pm_x\", \"wind_dir_3pm_y\", \"wind_gust_dir_x\", \"wind_gust_dir_y\", \"wind_shift_score\", \"max_temp_24h_diff\", \"pressure_3pm_24h_diff\", \"humidity_3pm_24h_diff\", \"wind_gust_speed_24h_diff\", \"rainfall_yest\", \"max_temp_yest\", \"rainfall_zone_Summer\", \"rainfall_zone_Summer dominant\", \"rainfall_zone_Uniform\", \"rainfall_zone_Winter\", \"rainfall_zone_Winter dominant\", \"temp_range\", \"humidity_temp_3pm_interaction\", \"pressure_humidity_3pm_ratio\", \"cloud_humidity_3pm_interaction\", \"moisture_stability_3pm\", \"humidity_rising_fast\", \"warming_day\"]",
+    "time_series_oof_splits": NaN
+  },
+  "recommended_result": {
+    "candidate": "baseline_locked_raw",
+    "variant_family": "raw",
+    "feature_count": 68,
+    "selection_support": 22472,
+    "selection_scheme": "validation_block",
+    "selection_threshold": 0.5800000000000003,
+    "selection_roc_auc": 0.9050491108154216,
+    "selection_f1": 0.6704255319148936,
+    "selection_precision": 0.6585161964472309,
+    "selection_recall": 0.6827735644637053,
+    "test_support": 28113,
+    "test_roc_auc": 0.9016292604310554,
+    "test_f1": 0.6852859032779656,
+    "test_precision": 0.6301703163017032,
+    "test_recall": 0.7509664948453608,
+    "params": "{\"bagging_temperature\": 0.15599452033620265, \"depth\": 8, \"iterations\": 400, \"l2_leaf_reg\": 5.190609389379256, \"learning_rate\": 0.05107988650278712, \"random_strength\": 0.31203728088487304}",
+    "feature_names": "[\"location\", \"min_temp\", \"max_temp\", \"rainfall\", \"evaporation\", \"sunshine\", \"wind_gust_speed\", \"wind_speed_9am\", \"wind_speed_3pm\", \"humidity_9am\", \"humidity_3pm\", \"pressure_9am\", \"pressure_3pm\", \"cloud_9am\", \"cloud_3pm\", \"temp_9am\", \"temp_3pm\", \"rain_today\", \"lat\", \"lon\", \"elevation\", \"month\", \"day\", \"year\", \"rainfall_missing_hybrid\", \"evaporation_missing_hybrid\", \"sunshine_missing_hybrid\", \"cloud_9am_missing_hybrid\", \"cloud_3pm_missing_hybrid\", \"pressure_3pm_missing_hybrid\", \"humidity_3pm_missing_hybrid\", \"humidity_9am_bin\", \"pressure_9am_bin\", \"temp_9am_bin\", \"temp_day_diff\", \"humidity_day_diff\", \"pressure_day_diff\", \"dewpoint_9am\", \"dewpoint_spread_9am\", \"dewpoint_3pm\", \"dewpoint_spread_3pm\", \"year_cycle_sin\", \"year_cycle_cos\", \"wind_dir_9am_x\", \"wind_dir_9am_y\", \"wind_dir_3pm_x\", \"wind_dir_3pm_y\", \"wind_gust_dir_x\", \"wind_gust_dir_y\", \"wind_shift_score\", \"max_temp_24h_diff\", \"pressure_3pm_24h_diff\", \"humidity_3pm_24h_diff\", \"wind_gust_speed_24h_diff\", \"rainfall_yest\", \"max_temp_yest\", \"rainfall_zone_Summer\", \"rainfall_zone_Summer dominant\", \"rainfall_zone_Uniform\", \"rainfall_zone_Winter\", \"rainfall_zone_Winter dominant\", \"temp_range\", \"humidity_temp_3pm_interaction\", \"pressure_humidity_3pm_ratio\", \"cloud_humidity_3pm_interaction\", \"moisture_stability_3pm\", \"humidity_rising_fast\", \"warming_day\"]",
+    "time_series_oof_splits": NaN
+  },
+  "recommended_candidate": "baseline_locked_raw",
+  "recommendation_reason": "No challenger cleared both the holdout F1 bar and the validation/OOF consistency check.",
+  "comparison_vs_baseline": {
+    "delta_selection_f1": 0.0,
+    "delta_test_f1": 0.0,
+    "delta_test_roc_auc": 0.0,
+    "delta_test_precision": 0.0,
+    "delta_test_recall": 0.0
+  },
+  "threshold_profiles": [
+    {
+      "candidate": "baseline_locked_threshold_profile",
+      "selection_metric": "f1",
+      "threshold": 0.5800000000000003,
+      "validation_roc_auc": 0.9050491108154216,
+      "validation_f1": 0.6704255319148936,
+      "validation_precision": 0.6585161964472309,
+      "validation_recall": 0.6827735644637053,
+      "test_roc_auc": 0.9016292604310554,
+      "test_f1": 0.6852859032779656,
+      "test_precision": 0.6301703163017032,
+      "test_recall": 0.7509664948453608
+    },
+    {
+      "candidate": "baseline_locked_threshold_profile",
+      "selection_metric": "precision",
+      "threshold": 0.7000000000000004,
+      "validation_roc_auc": 0.9050491108154216,
+      "validation_f1": 0.6475770925110133,
+      "validation_precision": 0.743885296598257,
+      "validation_recall": 0.5733477789815818,
+      "test_roc_auc": 0.9016292604310554,
+      "test_f1": 0.6760156382797893,
+      "test_precision": 0.7155451601295431,
+      "test_recall": 0.640625
+    },
+    {
+      "candidate": "baseline_locked_threshold_profile",
+      "selection_metric": "recall",
+      "threshold": 0.3,
+      "validation_roc_auc": 0.9050491108154216,
+      "validation_f1": 0.6208064019698368,
+      "validation_precision": 0.48132681064312133,
+      "validation_recall": 0.8741061755146262,
+      "test_roc_auc": 0.9016292604310554,
+      "test_f1": 0.6025441468520208,
+      "test_precision": 0.4518232311035982,
+      "test_recall": 0.9041559278350515
+    }
+  ],
+  "shap_summary": {
+    "shap_feature_count": 68,
+    "shap_sample_size": 400,
+    "shap_importance_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\final_winner_package\\final_model_shap_importance.csv",
+    "shap_sample_path": null,
+    "shap_bar_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_54_final_hybrid_shap_bar.png",
+    "shap_beeswarm_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_55_final_hybrid_shap_beeswarm.png",
+    "shap_waterfall_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\reports\\figures\\fig_56_final_hybrid_shap_waterfall.png",
+    "top_shap_features": [
+      {
+        "feature": "sunshine",
+        "mean_abs_shap": 0.6522176231004987
+      },
+      {
+        "feature": "wind_gust_speed",
+        "mean_abs_shap": 0.36042523905858354
+      },
+      {
+        "feature": "cloud_humidity_3pm_interaction",
+        "mean_abs_shap": 0.3351743107616645
+      },
+      {
+        "feature": "pressure_3pm",
+        "mean_abs_shap": 0.3185482137443041
+      },
+      {
+        "feature": "rainfall",
+        "mean_abs_shap": 0.24576969052789027
+      },
+      {
+        "feature": "pressure_humidity_3pm_ratio",
+        "mean_abs_shap": 0.2237278516991763
+      },
+      {
+        "feature": "pressure_3pm_24h_diff",
+        "mean_abs_shap": 0.19502412588496779
+      },
+      {
+        "feature": "pressure_day_diff",
+        "mean_abs_shap": 0.14768392977928216
+      },
+      {
+        "feature": "humidity_temp_3pm_interaction",
+        "mean_abs_shap": 0.14537197368204416
+      },
+      {
+        "feature": "dewpoint_3pm",
+        "mean_abs_shap": 0.13850152533559387
+      }
+    ],
+    "waterfall_sample_index": 15281,
+    "waterfall_sample_actual": 1,
+    "waterfall_sample_probability": 0.9964688875981238
+  }
+}
+

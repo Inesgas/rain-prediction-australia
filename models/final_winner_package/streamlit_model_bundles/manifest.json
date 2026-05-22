@@ -1,0 +1,39 @@
+{
+  "bundle_dir": "models/final_winner_package/streamlit_model_bundles",
+  "model_order": [
+    "final_hybrid_baseline_raw",
+    "baseline_retuned_climate_isotonic",
+    "lstm_context_14_regularized",
+    "gru_context_21_deep"
+  ],
+  "models": [
+    {
+      "model_key": "final_hybrid_baseline_raw",
+      "label": "CatBoost - Final Hybrid Winner",
+      "category": "Machine learning",
+      "selection_role": "Final classification winner",
+      "bundle_path": "models/final_winner_package/streamlit_model_bundles/final_hybrid_baseline_raw.pkl"
+    },
+    {
+      "model_key": "baseline_retuned_climate_isotonic",
+      "label": "CatBoost - Retuned Climate-Isotonic Benchmark",
+      "category": "Machine learning",
+      "selection_role": "Saved ML calibration-side benchmark",
+      "bundle_path": "models/final_winner_package/streamlit_model_bundles/baseline_retuned_climate_isotonic.pkl"
+    },
+    {
+      "model_key": "lstm_context_14_regularized",
+      "label": "Temporal LSTM - 14-day Regularized",
+      "category": "Deep learning",
+      "selection_role": "Saved deep benchmark",
+      "bundle_path": "models/final_winner_package/streamlit_model_bundles/lstm_context_14_regularized.pkl"
+    },
+    {
+      "model_key": "gru_context_21_deep",
+      "label": "Temporal GRU - 21-day Deeper Stack",
+      "category": "Deep learning",
+      "selection_role": "Saved deep benchmark",
+      "bundle_path": "models/final_winner_package/streamlit_model_bundles/gru_context_21_deep.pkl"
+    }
+  ]
+}

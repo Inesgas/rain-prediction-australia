@@ -1,0 +1,59 @@
+{
+  "experiment": "variable_specific_missingness_design",
+  "selection_basis": "validation_first_chronological_split",
+  "best_result": {
+    "variant": "current_hybrid_baseline",
+    "feature_count": 68.0,
+    "validation_threshold": 0.5800000000000003,
+    "validation_f1": 0.6704255319148936,
+    "validation_roc_auc": 0.9050491108154216,
+    "validation_precision": 0.6585161964472309,
+    "validation_recall": 0.6827735644637053,
+    "test_roc_auc": 0.9016292604310554,
+    "test_f1": 0.6852859032779656,
+    "test_precision": 0.6301703163017032,
+    "test_recall": 0.7509664948453608,
+    "params": "{\"bagging_temperature\": 0.15599452033620265, \"depth\": 8, \"iterations\": 400, \"l2_leaf_reg\": 5.190609389379256, \"learning_rate\": 0.05107988650278712, \"random_strength\": 0.31203728088487304}"
+  },
+  "top_predictive_missingness": [
+    {
+      "variable": "evaporation",
+      "missing_pct_overall": 0.42789026182723483,
+      "missing_pct_rainy_days": 0.43975279982432475,
+      "missing_pct_non_rainy_days": 0.4244624533159288,
+      "rainy_minus_non_rainy_missing_pct": 0.015290346508395947
+    },
+    {
+      "variable": "wind_gust_dir",
+      "missing_pct_overall": 0.06561504434114197,
+      "missing_pct_rainy_days": 0.07739122251152869,
+      "missing_pct_non_rainy_days": 0.062212190434751076,
+      "rainy_minus_non_rainy_missing_pct": 0.015179032076777614
+    },
+    {
+      "variable": "wind_gust_speed",
+      "missing_pct_overall": 0.06519308264119894,
+      "missing_pct_rainy_days": 0.07660695799479249,
+      "missing_pct_non_rainy_days": 0.061894920047862505,
+      "rainy_minus_non_rainy_missing_pct": 0.014712037946929983
+    },
+    {
+      "variable": "rainfall",
+      "missing_pct_overall": 0.009887969168665123,
+      "missing_pct_rainy_days": 0.02120651253254698,
+      "missing_pct_non_rainy_days": 0.0066173537836759855,
+      "rainy_minus_non_rainy_missing_pct": 0.014589158748870994
+    },
+    {
+      "variable": "rain_today",
+      "missing_pct_overall": 0.009887969168665123,
+      "missing_pct_rainy_days": 0.02120651253254698,
+      "missing_pct_non_rainy_days": 0.0066173537836759855,
+      "rainy_minus_non_rainy_missing_pct": 0.014589158748870994
+    }
+  ],
+  "results_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\06-missingness-aware-hybrid-model\\missing_family_design_results.csv",
+  "diagnostic_summary_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\06-missingness-aware-hybrid-model\\missingness_variable_summary.csv",
+  "notes_path": "C:\\Users\\user 1\\Desktop\\feb26_bds_int_weather\\models\\06-missingness-aware-hybrid-model\\notes.md"
+}
+
