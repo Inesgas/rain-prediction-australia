@@ -21,7 +21,7 @@ Command:
 
 ```powershell
 pip install -r requirements.txt
-python -m streamlit run src/streamlit/app.py
+python -m streamlit run src/data_science/streamlit/app.py
 ```
 
 The app uses the saved files in `models/final_winner_package`, `reports/figures`, and `data/processed/locations_metadata.csv`.

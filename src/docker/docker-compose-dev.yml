@@ -1,0 +1,8 @@
+services:
+  prediction:
+    build:
+      context: ../..
+      dockerfile: src/docker/prediction/prediction.Dockerfile
+    image: weather-mlops-api:phase1
+    ports:
+      - "8000:8000"

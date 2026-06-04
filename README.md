@@ -32,7 +32,7 @@ The pruning and dense-network evidence is already included in Notebook 3, so the
 - Review guide: `docs/review_guide.md`
 - Final figures: `reports/figures/`
 - Retained model evidence: `models/final_winner_package/`
-- Streamlit presentation app: `src/streamlit/app.py`
+- Streamlit presentation app: `src/data_science/streamlit/app.py`
 
 ## Streamlit App
 
@@ -46,10 +46,30 @@ pip install -e .
 Streamlit command:
 
 ```powershell
-python -m streamlit run src/streamlit/app.py
+python -m streamlit run src/data_science/streamlit/app.py
 ```
 
 By default Streamlit opens the app at `http://localhost:8501/`.
+
+## MLOps Phase 1
+
+The Phase 1 MLOps handoff adds a reproducible logistic-regression baseline,
+unit tests, a lightweight HTTP inference API, and Docker packaging.
+
+```powershell
+python -m src.docker.training.training_script
+python -m pytest tests
+python -m src.docker.prediction.prediction_api --host 0.0.0.0 --port 8000
+```
+
+API endpoints:
+
+- `GET /health`
+- `GET /model-info`
+- `POST /predict`
+
+See `docs/mlops_phase1.md` for the short handoff and
+`docs/phase1_foundations_containerization.md` for the detailed Phase 1 runbook.
 
 ## Data
 
@@ -87,18 +107,26 @@ Large raw and processed datasets are intentionally ignored by Git. The climate-g
 |   `-- 06_final_model_summary.ipynb
 |
 |-- src
-|   |-- features                    <- Feature engineering and weather enrichment helpers.
-|   |-- models                      <- Shared modeling utilities and legacy runner entry points.
-|   |-- streamlit                   <- Final presentation app and Model Studio bundle builder.
-|   |-- visualization               <- Plotting helpers.
-|   |-- validation_common           <- Shared split, evaluation, and hybrid pipeline helpers.
-|   |-- final_hybrid_refinement     <- Final CatBoost refinement and threshold evidence.
-|   |-- winner_model_calibration    <- Calibration experiments for the retained winner.
-|   |-- rolling_robustness_validation <- Time, season, climate, and location robustness checks.
-|   |-- missingness_aware_hybrid_model <- Missingness-aware hybrid design checks.
-|   |-- hybrid_imputation_breakthrough <- Hybrid imputation branch experiments.
-|   |-- geo_climate_context_extension <- Geo-climate challenger experiments.
-|   `-- *_benchmark                 <- SVM, dense, sequence, CNN, attention, and clustering benchmarks.
+|   |-- config                      <- Shared project and Phase 1 path configuration.
+|   |-- docker                      <- MLOps service entry points and Docker files.
+|   |   |-- prediction               <- Basic inference API and prediction logic.
+|   |   |-- testing                  <- Service-style test runner.
+|   |   `-- training                 <- Phase 1 baseline training script.
+|   |-- script                      <- Local workflow and smoke-test helpers.
+|   `-- data_science
+|       |-- features                 <- Feature engineering and weather enrichment helpers.
+|       |-- models                   <- Shared modeling utilities and legacy runner entry points.
+|       |-- streamlit                <- Final presentation app and Model Studio bundle builder.
+|       |-- visualization            <- Plotting helpers.
+|       |-- validation_common        <- Shared split, evaluation, and hybrid pipeline helpers.
+|       `-- experiments
+|           |-- final_hybrid_refinement
+|           |-- winner_model_calibration
+|           |-- rolling_robustness_validation
+|           |-- missingness_aware_hybrid_model
+|           |-- hybrid_imputation_breakthrough
+|           |-- geo_climate_context_extension
+|           `-- *_benchmark          <- SVM, dense, sequence, CNN, attention, and clustering benchmarks.
 |
 |-- models
 |   |-- final_winner_package
