@@ -28,39 +28,15 @@ The pruning and dense-network evidence is already included in Notebook 3, so the
 
 - Final report: `reports/project_docs/Weather Forecast in Australia_Final_Report_IG_OR_FIGURE_NUMBERED_TOC_PAGE_NUMBERS.docx`
 - Final report PDF: `reports/project_docs/Weather Forecast in Australia_Final_Report_IG_OR_FINAL_TOC_PAGE_NUMBERS.pdf`
-- Streamlit presentation script: `reports/project_docs/streamlit_presentation_Ines_and_Olesia_FINAL.docx`
 - Review guide: `docs/review_guide.md`
 - Final figures: `reports/figures/`
 - Retained model evidence: `models/final_winner_package/`
-- Streamlit presentation app: `src/data_science/streamlit/app.py`
-
-## Streamlit App
-
-The app runs from the project root after the requirements are installed.
-
-```powershell
-pip install -r requirements.txt
-pip install -e .
-```
-
-Streamlit command:
-
-```powershell
-python -m streamlit run src/data_science/streamlit/app.py
-```
-
-By default Streamlit opens the app at `http://localhost:8501/`.
+- Streamlit app: `src/data_science/streamlit/app.py`
 
 ## MLOps Phase 1
 
-The Phase 1 MLOps handoff adds a reproducible logistic-regression baseline,
+The Phase 1 MLOps structure adds a reproducible logistic-regression baseline,
 unit tests, a lightweight HTTP inference API, and Docker packaging.
-
-```powershell
-python -m src.docker.training.training_script
-python -m pytest tests
-python -m src.docker.prediction.prediction_api --host 0.0.0.0 --port 8000
-```
 
 API endpoints:
 
@@ -68,8 +44,10 @@ API endpoints:
 - `GET /model-info`
 - `POST /predict`
 
-See `docs/mlops_phase1.md` for the short handoff and
-`docs/phase1_foundations_containerization.md` for the detailed Phase 1 runbook.
+Phase 1 documentation:
+
+- `docs/mlops_phase1.md`
+- `docs/phase1_foundations_containerization.md`
 
 ## Data
 
@@ -116,7 +94,7 @@ Large raw and processed datasets are intentionally ignored by Git. The climate-g
 |   `-- data_science
 |       |-- features                 <- Feature engineering and weather enrichment helpers.
 |       |-- models                   <- Shared modeling utilities and legacy runner entry points.
-|       |-- streamlit                <- Final presentation app and Model Studio bundle builder.
+|       |-- streamlit                <- Streamlit app and Model Studio bundle builder.
 |       |-- visualization            <- Plotting helpers.
 |       |-- validation_common        <- Shared split, evaluation, and hybrid pipeline helpers.
 |       `-- experiments
@@ -151,15 +129,14 @@ Large raw and processed datasets are intentionally ignored by Git. The climate-g
 |   |   `-- integrated_evidence    <- Integrated pruning, calibration, and XGBoost evidence figures.
 |   `-- project_docs
 |       |-- Weather Forecast in Australia_Final_Report_IG_OR_FIGURE_NUMBERED_TOC_PAGE_NUMBERS.docx
-|       |-- Weather Forecast in Australia_Final_Report_IG_OR_FINAL_TOC_PAGE_NUMBERS.pdf
-|       `-- streamlit_presentation_Ines_and_Olesia_FINAL.docx
+|       `-- Weather Forecast in Australia_Final_Report_IG_OR_FINAL_TOC_PAGE_NUMBERS.pdf
 |
 `-- references            <- Scientific and climate reference material.
 ```
 
 ## Local-Only Files
 
-The presentation script, duplicate review package folder, generated zip file, Streamlit logs, local virtual environment, and large raw/processed datasets are ignored by Git.
+Duplicate review package folders, generated zip files, Streamlit logs, local virtual environment, and large raw/processed datasets are ignored by Git.
 
 ## Method Summary
 
