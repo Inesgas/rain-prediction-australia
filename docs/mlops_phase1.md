@@ -1,103 +1,79 @@
-# MLOps Phase 1 Handoff
+# MLOps Phase 1
 
 Deadline: June 5, 2026
 
-This phase turns the existing data-science project into a reproducible baseline service. The retained data-science story remains the same: predict whether rainfall tomorrow exceeds 1 mm for Australian weather stations.
+Phase 1 turns the Australian rain prediction project into a reproducible baseline service. The model predicts whether rainfall tomorrow will exceed 1 mm for a weather station.
 
-For the detailed step-by-step runbook and repository tree, see `docs/phase1_foundations_containerization.md`.
-
-## Objectives And Metrics
+## Objective
 
 - Business objective: produce a next-day rain/no-rain prediction that can be served through an API and monitored later.
 - Target: `rain_tomorrow`, mapped from `Yes`/`No` to binary classification.
-- Phase 1 baseline: logistic regression on the aligned top-25 feature set.
-- Primary metrics: ROC-AUC and F1.
-- Supporting metrics: accuracy, precision, recall, threshold, chronological train/test dates.
-- Reference benchmark from the existing report: ROC-AUC `0.8620`, F1 `0.6300`, precision `0.5826`, recall `0.6858`.
+- Baseline model: logistic regression on the aligned top-25 feature set.
+- Primary metrics: ROC-AUC and F1-score.
+- Supporting metrics: accuracy, precision, recall, threshold, and chronological train/test dates.
 
-## Environment
+## Baseline Results
 
-From the project root:
-
-```powershell
-python -m venv venv
-.\venv\Scripts\python.exe -m pip install --upgrade pip
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe -m pip install -e .
-```
-
-For tests:
-
-```powershell
-.\venv\Scripts\python.exe -m pip install pytest
-```
+| Metric | Value |
+| --- | ---: |
+| ROC-AUC | 0.8620 |
+| F1-score | 0.6298 |
+| Accuracy | 0.8199 |
+| Precision | 0.5820 |
+| Recall | 0.6861 |
+| Threshold | 0.58 |
 
 ## Data Inputs
 
-- Main processed training table: `data/processed/rain_model_dataset_aligned.csv`
-- Baseline feature contract: `data/processed/ines_selected_top25_features_aligned.txt`
-- Original raw data location: `data/raw/weatherAUS.csv`
+| Input | Role |
+| --- | --- |
+| `data/raw/weatherAUS.csv` | Original weather dataset |
+| `data/processed/rain_model_dataset_aligned.csv` | Processed modeling table |
+| `data/processed/ines_selected_top25_features_aligned.txt` | Baseline feature contract |
 
-Large raw and processed files are local project inputs. If another team member clones the repository, they need to restore or mount those files before retraining.
+Large raw and processed datasets remain local artifacts and are excluded from Git tracking.
 
-## Train The Baseline
+## Model Artifacts
 
-```powershell
-.\venv\Scripts\python.exe -m src.docker.training.training_script
+```text
+models/phase1_baseline/logistic_baseline.joblib
+models/phase1_baseline/metadata.json
+models/phase1_baseline/sample_input.json
 ```
 
-The trainer performs a chronological 80/20 split, fits a logistic-regression pipeline with numeric imputation/scaling and categorical one-hot encoding, then writes:
+The metadata file stores the model name, feature contract, categorical and numeric feature split, threshold, metrics, row counts, and chronological train/test date ranges.
 
-- `models/phase1_baseline/logistic_baseline.joblib`
-- `models/phase1_baseline/metadata.json`
-- `models/phase1_baseline/sample_input.json`
+## Source Structure
 
-## Run Unit Tests
+| Path | Purpose |
+| --- | --- |
+| `src/config/paths.py` | Shared path configuration |
+| `src/docker/training/training_script.py` | Baseline model training entry point |
+| `src/docker/prediction/prediction_script.py` | Model loading and prediction logic |
+| `src/docker/prediction/prediction_api.py` | HTTP inference API |
+| `src/docker/testing/testing_script.py` | Test entry point |
+| `src/docker/prediction/prediction.Dockerfile` | Prediction API container |
+| `src/docker/docker-compose-dev.yml` | Local Compose service definition |
+| `tests/` | Inference and API tests |
 
-```powershell
-.\venv\Scripts\python.exe -m pytest tests
+## Inference API
+
+| Method | Endpoint | Response |
+| --- | --- | --- |
+| GET | `/health` | Service health status |
+| GET | `/model-info` | Model name, metrics, threshold, and feature contract |
+| POST | `/predict` | Predicted label, rain probability, no-rain probability, threshold, and feature count |
+
+## Validation
+
+Latest local test result:
+
+```text
+4 passed
 ```
 
-The tests validate the inference service contract and the basic HTTP API behavior.
+The validation suite covers the inference contract, missing-feature handling, metadata output, API health response, and API prediction response.
 
-## Run The Inference API
+## Containerization
 
-```powershell
-.\venv\Scripts\python.exe -m src.docker.prediction.prediction_api --host 0.0.0.0 --port 8000
-```
-
-Endpoints:
-
-- `GET /health`
-- `GET /model-info`
-- `POST /predict`
-
-Example request:
-
-```powershell
-$body = Get-Content models\phase1_baseline\sample_input.json -Raw
-Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType 'application/json' -Body $body
-```
-
-## Container
-
-Build:
-
-```powershell
-docker build -f src/docker/prediction/prediction.Dockerfile -t weather-mlops-api:phase1 .
-```
-
-Run:
-
-```powershell
-docker run --rm -p 8000:8000 weather-mlops-api:phase1
-```
-
-## Phase 1 Definition Of Done
-
-- Project objective and baseline metrics are documented.
-- Reproducible local setup commands exist.
-- Baseline model can be trained from the processed dataset.
-- Inference API can serve predictions from the trained artifact.
-- Unit tests verify the serving contract.
-- A service Dockerfile exists under `src/docker/prediction/` for basic containerized serving.
+Phase 1 includes a Docker image definition for the prediction API and a Compose file for local service execution.
