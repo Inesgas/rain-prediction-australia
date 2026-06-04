@@ -44,7 +44,7 @@ def _resolve_project_path(path_like):
 def rename_cols(df):
     """
     Rename original weather dataset columns to snake_case.
-    This preserves your teammate's dictionary exactly.
+    This preserves the original column mapping exactly.
     """
     df = df.copy()
     dictionary = {

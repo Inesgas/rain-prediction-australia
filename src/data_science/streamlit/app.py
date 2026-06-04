@@ -144,7 +144,7 @@ MODEL_STUDIO_ORDER = [
     "gru_context_21_deep",
 ]
 
-PRESENTATION_NOTES = {
+PROJECT_NOTES = {
     "final_hybrid_baseline_raw": "This is the final project winner because it offered the strongest overall balance on the chosen holdout evaluation.",
     "cnn_14_dilated": "This was the strongest deep-learning alternative, but it still remained slightly below the final winner on the main decision metric.",
     "geo_context_challenger": "This challenger added useful contextual information, but the gain was not enough to replace the final winner.",
@@ -1153,11 +1153,11 @@ def render_sidebar(baseline_result: dict, calibrated_result: dict) -> str:
     st.sidebar.metric("Final winner PR-AUC", f"{pr_auc:.4f}")
     st.sidebar.metric("Final winner F1", f"{baseline_result['test_f1']:.4f}")
     st.sidebar.metric("Calibrated view", calibrated_result["method_label"])
-    section = st.sidebar.radio("Section", ["Presentation", "Model Studio"], index=0)
+    section = st.sidebar.radio("Section", ["Project Overview", "Model Studio"], index=0)
     return section
 
 
-def render_presentation_section(
+def render_project_overview_section(
     refinement_summary: dict,
     calibration_summary: dict,
     comparison_df: pd.DataFrame,
@@ -1364,7 +1364,7 @@ def render_presentation_section(
         }
     )
 
-    presentation_page = st.sidebar.radio(
+    overview_page = st.sidebar.radio(
         "Page",
         [
             "Project Story",
@@ -1378,7 +1378,7 @@ def render_presentation_section(
         index=0,
     )
 
-    if presentation_page == "Project Story":
+    if overview_page == "Project Story":
         render_section_header(
             "Executive Readout",
             "The workflow follows the final notebooks and report: audit, preprocessing, cross-family search, ranking, refinement, calibration, robustness, and final recommendation.",
@@ -1420,7 +1420,7 @@ def render_presentation_section(
             except Exception as exc:
                 st.warning(f"The saved Model Studio bundles could not be opened in this environment: {exc}")
 
-    if presentation_page == "01 Data Audit":
+    if overview_page == "01 Data Audit":
         render_section_header(
             "Audit Before Modeling",
             "The audit established why the project could not rely on naive cleaning or random train-test shuffling: missingness was structured, coverage was geographically uneven, and the target was imbalanced.",
@@ -1547,7 +1547,7 @@ def render_presentation_section(
 
 
 
-    if presentation_page == "02 Preprocessing":
+    if overview_page == "02 Preprocessing":
         render_section_header(
             "Preprocessing and Feature Surfaces",
             "Notebook 2 defines the shared feature surfaces used by the final models. The chronological split is fixed first, then every repair step is learned only from the training side.",
@@ -1682,7 +1682,7 @@ def render_presentation_section(
         st.markdown("#### Canonical feature-surface map")
         st.dataframe(feature_surface_df, use_container_width=True, hide_index=True)
 
-    if presentation_page == "03 Cross-Family Search":
+    if overview_page == "03 Cross-Family Search":
         render_section_header(
             "Cross-Family Search",
             "Notebook 3 and the integrated ranking work in notebook 4 show that the final winner survived a credible field. Metrics focus on rain-class usefulness rather than raw accuracy.",
@@ -1886,7 +1886,7 @@ def render_presentation_section(
             ]
         )
 
-    if presentation_page == "04 Final Decision":
+    if overview_page == "04 Final Decision":
         render_section_header(
             "Ranking, Retained Models, and Why They Stayed",
             "A compact view of the retained model choice.",
@@ -1959,7 +1959,7 @@ def render_presentation_section(
                 st.warning(f"Missing figure: {THRESHOLD_PR_F1_PATH.name}")
             st.caption("Missing rain carries a higher operational cost than an extra warning.")
 
-    if presentation_page == "05 Calibration and Robustness":
+    if overview_page == "05 Calibration and Robustness":
         render_section_header(
             "Calibration and Robustness",
             "Probability reliability and segment stability. This page is designed to be read one plot group at a time.",
@@ -2093,7 +2093,7 @@ def render_presentation_section(
         )
         st.caption("The raw model handles the decision; the calibrated view handles probability reliability.")
 
-    if presentation_page == "06 Interpretation and Forecast":
+    if overview_page == "06 Interpretation and Forecast":
         winner_bundle = load_model_bundle("final_hybrid_baseline_raw")
         winner_forecast_df = latest_location_forecast(winner_bundle["prediction_frame"])
         winner_locations = sorted(winner_forecast_df["location"].dropna().astype(str).unique().tolist())
@@ -2106,7 +2106,7 @@ def render_presentation_section(
             "Forecast location",
             winner_locations,
             index=winner_locations.index(winner_default_location) if winner_default_location in winner_locations else 0,
-            key="presentation_reference_location",
+            key="overview_reference_location",
         )
         map_focus_df = winner_forecast_df.loc[winner_forecast_df["location"].astype(str) == map_location].copy()
         map_focus = map_focus_df.iloc[0] if not map_focus_df.empty else None
@@ -2399,7 +2399,7 @@ def main() -> None:
         return
 
     section = render_sidebar(refinement_summary["baseline_result"], calibration_summary["recommended_calibrated"])
-    if section == "Presentation":
+    if section == "Project Overview":
         comparison_df = load_csv(str(MODEL_COMPARISON_PATH))
         shap_df = load_csv(str(SHAP_IMPORTANCE_PATH))
         threshold_profiles = load_csv(str(THRESHOLD_PROFILES_PATH))
@@ -2410,7 +2410,7 @@ def main() -> None:
         location_df = load_csv(str(ROBUSTNESS_LOCATION_PATH))
         season_df = load_csv(str(ROBUSTNESS_SEASON_PATH))
         climate_df = load_csv(str(ROBUSTNESS_CLIMATE_PATH))
-        render_presentation_section(
+        render_project_overview_section(
             refinement_summary,
             calibration_summary,
             comparison_df,

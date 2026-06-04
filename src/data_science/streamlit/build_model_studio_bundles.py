@@ -222,7 +222,7 @@ def sequence_bundle(
         "storyline": [
             "Preserved as one of the strongest archived deep-learning challengers in the project.",
             "Shown in Streamlit as a locked benchmark bundle with saved metrics and figures.",
-            "Not executed live in the app, which keeps the presentation fast and reproducible.",
+            "Not executed live in the app, which keeps the workflow fast and reproducible.",
         ],
         "figures": figures,
         "prediction_frame": None,
