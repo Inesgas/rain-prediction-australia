@@ -173,20 +173,34 @@ The prediction service exposes a compact HTTP API.
 
 | Method | Endpoint | Response |
 | --- | --- | --- |
-| GET | `/health` | Service health status |
-| GET | `/model-info` | Model name, metrics, threshold, and feature contract |
-| POST | `/predict` | Predicted label, rain probability, no-rain probability, threshold, and feature count |
+| GET | `/health` | Service status, API version, and loaded model name |
+| GET | `/model-info` | Service name, API version, model metadata, metrics, threshold, and required features |
+| POST | `/predict` | Service name, API version, predicted label, rain probability, no-rain probability, threshold, and feature count |
 
 Example prediction response:
 
 ```json
 {
+  "service": "weather-phase1-inference-api",
+  "api_version": "1.0.0",
   "model_name": "phase1_logistic_regression",
+  "model_role": "phase1_baseline",
   "predicted_label": "No rain",
   "probability_rain": 0.5142254358110185,
   "probability_no_rain": 0.48577456418898146,
   "threshold": 0.58,
   "feature_count": 25
+}
+```
+
+Example validation error:
+
+```json
+{
+  "status": "error",
+  "error": "invalid_payload",
+  "message": "Payload is missing required features.",
+  "missing_features": ["rain_today"]
 }
 ```
 
@@ -206,6 +220,7 @@ The test suite validates:
 
 - prediction response format
 - missing-feature validation
+- structured API error response
 - model metadata contract
 - API health behavior
 - API prediction behavior
@@ -213,7 +228,7 @@ The test suite validates:
 Latest local validation:
 
 ```text
-4 passed
+5 passed
 ```
 
 ## Phase 1 Limits

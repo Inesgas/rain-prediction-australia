@@ -40,9 +40,11 @@ unit tests, a lightweight HTTP inference API, and Docker packaging.
 
 API endpoints:
 
-- `GET /health`
-- `GET /model-info`
-- `POST /predict`
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Service status, API version, and loaded model name |
+| GET | `/model-info` | Model metadata, metrics, threshold, and required features |
+| POST | `/predict` | Rain/no-rain prediction with class probabilities |
 
 Phase 1 documentation:
 

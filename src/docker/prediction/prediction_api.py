@@ -4,22 +4,45 @@ import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
+from urllib.parse import urlparse
 
 from src.docker.prediction.prediction_script import InferenceError, PayloadValidationError, WeatherInferenceService
+
+
+API_NAME = "weather-phase1-inference-api"
+API_VERSION = "1.0.0"
 
 
 def _json_response(handler: BaseHTTPRequestHandler, status_code: int, payload: dict[str, Any]) -> None:
     body = json.dumps(payload).encode("utf-8")
     handler.send_response(status_code)
-    handler.send_header("Content-Type", "application/json")
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
     handler.send_header("Access-Control-Allow-Origin", "*")
     handler.end_headers()
     handler.wfile.write(body)
 
 
+def _error_response(
+    handler: BaseHTTPRequestHandler,
+    status_code: int,
+    error: str,
+    message: str,
+    **details: Any,
+) -> None:
+    payload: dict[str, Any] = {
+        "status": "error",
+        "error": error,
+        "message": message,
+    }
+    payload.update(details)
+    _json_response(handler, status_code, payload)
+
+
 def make_handler(service: WeatherInferenceService) -> type[BaseHTTPRequestHandler]:
     class WeatherPredictionAPIHandler(BaseHTTPRequestHandler):
+        server_version = API_NAME
+
         def do_OPTIONS(self) -> None:
             self.send_response(204)
             self.send_header("Access-Control-Allow-Origin", "*")
@@ -28,35 +51,59 @@ def make_handler(service: WeatherInferenceService) -> type[BaseHTTPRequestHandle
             self.end_headers()
 
         def do_GET(self) -> None:
-            if self.path == "/health":
-                _json_response(self, 200, {"status": "ok"})
+            path = urlparse(self.path).path
+            if path == "/health":
+                _json_response(
+                    self,
+                    200,
+                    {
+                        "status": "ok",
+                        "service": API_NAME,
+                        "api_version": API_VERSION,
+                        "model_name": service.model_name,
+                    },
+                )
                 return
-            if self.path == "/model-info":
-                _json_response(self, 200, service.model_info())
+            if path == "/model-info":
+                payload = {"service": API_NAME, "api_version": API_VERSION}
+                payload.update(service.model_info())
+                _json_response(self, 200, payload)
                 return
-            _json_response(self, 404, {"error": "Not found"})
+            _error_response(self, 404, "not_found", "Endpoint not found.")
 
         def do_POST(self) -> None:
-            if self.path != "/predict":
-                _json_response(self, 404, {"error": "Not found"})
+            path = urlparse(self.path).path
+            if path != "/predict":
+                _error_response(self, 404, "not_found", "Endpoint not found.")
                 return
 
-            content_length = int(self.headers.get("Content-Length", "0"))
+            try:
+                content_length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                _error_response(self, 400, "invalid_content_length", "Content-Length must be an integer.")
+                return
+
             try:
                 raw_body = self.rfile.read(content_length)
                 payload = json.loads(raw_body.decode("utf-8"))
                 prediction = service.predict_one(payload)
             except json.JSONDecodeError:
-                _json_response(self, 400, {"error": "Invalid JSON body"})
+                _error_response(self, 400, "invalid_json", "Request body must be valid JSON.")
                 return
             except PayloadValidationError as exc:
-                _json_response(self, 422, {"error": str(exc)})
+                _error_response(
+                    self,
+                    422,
+                    "invalid_payload",
+                    str(exc),
+                    missing_features=exc.missing_features,
+                )
                 return
             except InferenceError as exc:
-                _json_response(self, 500, {"error": str(exc)})
+                _error_response(self, 500, "inference_error", str(exc))
                 return
 
-            _json_response(self, 200, prediction)
+            _json_response(self, 200, {"service": API_NAME, "api_version": API_VERSION, **prediction})
 
         def log_message(self, format: str, *args: Any) -> None:
             return
@@ -70,7 +117,7 @@ def create_server(host: str, port: int, service: WeatherInferenceService | None 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the Phase 1 weather prediction API.")
+    parser = argparse.ArgumentParser(description="Phase 1 weather prediction API.")
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()

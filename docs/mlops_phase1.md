@@ -60,19 +60,30 @@ The metadata file stores the model name, feature contract, categorical and numer
 
 | Method | Endpoint | Response |
 | --- | --- | --- |
-| GET | `/health` | Service health status |
-| GET | `/model-info` | Model name, metrics, threshold, and feature contract |
-| POST | `/predict` | Predicted label, rain probability, no-rain probability, threshold, and feature count |
+| GET | `/health` | Service status, API version, and loaded model name |
+| GET | `/model-info` | Service name, API version, model metadata, metrics, threshold, and required features |
+| POST | `/predict` | Service name, API version, predicted label, rain probability, no-rain probability, threshold, and feature count |
+
+API errors use the same JSON shape across endpoints:
+
+```json
+{
+  "status": "error",
+  "error": "invalid_payload",
+  "message": "Payload is missing required features.",
+  "missing_features": ["rain_today"]
+}
+```
 
 ## Validation
 
 Latest local test result:
 
 ```text
-4 passed
+5 passed
 ```
 
-The validation suite covers the inference contract, missing-feature handling, metadata output, API health response, and API prediction response.
+The validation suite covers the inference contract, missing-feature handling, structured API errors, metadata output, API health response, and API prediction response.
 
 ## Containerization
 
