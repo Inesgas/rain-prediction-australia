@@ -1,8 +1,34 @@
+version: '3.8'
+
 services:
+  # Inference API service for serving model predictions
   prediction:
     build:
       context: ../..
       dockerfile: src/docker/prediction/prediction.Dockerfile
     image: weather-mlops-api:phase1
+    container_name: weather_prediction_api
     ports:
       - "8000:8000"
+    volumes:
+      # Bind mounts to allow hot-reloading during development without rebuilding the image
+      - ../../src:/app/src
+      - ../../models:/app/models # Models are decoupled from the image and mounted dynamically
+
+  # Streamlit user interface dashboard service
+  frontend:
+    build:
+      context: ../..
+      dockerfile: src/data_science/streamlit/streamlit.Dockerfile
+    image: weather-mlops-frontend:phase1
+    container_name: weather_streamlit_app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../../src:/app/src
+      - ../../models:/app/models # Shared models directory if requested by the frontend
+    environment:
+      # Service discovery using Docker's internal DNS routing to reach the API container
+      - API_URL=http://prediction:8000
+    depends_on:
+      - prediction
