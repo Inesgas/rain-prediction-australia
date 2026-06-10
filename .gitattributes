@@ -1,0 +1,4 @@
+data/raw/weatherAUS.csv filter=lfs diff=lfs merge=lfs -text
+data/processed/rain_model_dataset.csv filter=lfs diff=lfs merge=lfs -text
+data/processed/rain_model_dataset_aligned.csv filter=lfs diff=lfs merge=lfs -text
+data/processed/rain_model_dataset_feature_experiments.csv filter=lfs diff=lfs merge=lfs -text

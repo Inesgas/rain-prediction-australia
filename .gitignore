@@ -163,11 +163,17 @@ cython_debug/
 .vscode/
 
 # Data folder
-data/raw/
+data/raw/*
+!data/raw/weatherAUS.csv
 data/interim/
 data/processed/*
 !data/processed/
 !data/processed/locations_metadata.csv
+!data/processed/ines_feature_ranking*.csv
+!data/processed/ines_selected_top25_features*.txt
+!data/processed/rain_model_dataset.csv
+!data/processed/rain_model_dataset_aligned.csv
+!data/processed/rain_model_dataset_feature_experiments.csv
 !data/external/
 notebooks/playground/
 

@@ -59,7 +59,9 @@ The raw Kaggle/Bureau of Meteorology weather file is expected at:
 data/raw/weatherAUS.csv
 ```
 
-Large raw and processed datasets are intentionally ignored by Git. The climate-grid reference files in `data/external/` are tracked because the feature pipeline uses them for location and climate-zone enrichment. The small `data/processed/locations_metadata.csv` file is tracked because the Streamlit app needs it for the forecast map.
+Large raw and processed CSV datasets are stored with Git LFS. The data inventory is documented in `data/README.md` and `data/data_manifest.csv`.
+
+The climate-grid reference files in `data/external/` are tracked directly in Git because the feature pipeline uses them for location and climate-zone enrichment. Small processed metadata files are also tracked directly in Git.
 
 ## Project Organization
 

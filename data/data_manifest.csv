@@ -1,0 +1,16 @@
+path,category,git_storage,size_mb,role
+data/raw/weatherAUS.csv,raw,Git LFS,13.44,Original weather dataset
+data/processed/rain_model_dataset.csv,processed,Git LFS,90.69,Main processed modeling table
+data/processed/rain_model_dataset_aligned.csv,processed,Git LFS,99.25,Aligned processed table used by the Phase 1 baseline
+data/processed/rain_model_dataset_feature_experiments.csv,processed,Git LFS,121.51,Extended processed table used for feature experiments
+data/processed/locations_metadata.csv,processed,Git,0.00,Station metadata used by the Streamlit app
+data/processed/ines_feature_ranking.csv,processed,Git,0.00,Feature ranking output
+data/processed/ines_feature_ranking_aligned.csv,processed,Git,0.00,Aligned feature ranking output
+data/processed/ines_feature_ranking_feature_experiments.csv,processed,Git,0.01,Feature-experiment ranking output
+data/processed/ines_selected_top25_features.txt,processed,Git,0.00,Selected top-25 feature list
+data/processed/ines_selected_top25_features_aligned.txt,processed,Git,0.00,Aligned top-25 feature list used by Phase 1
+data/processed/ines_selected_top25_features_feature_experiments.txt,processed,Git,0.00,Feature-experiment top-25 feature list
+data/external/koppen_zones_grid.nc,external,Git,0.04,Koppen climate zone reference grid
+data/external/seasonal_rainfall_zones_grid.nc,external,Git,0.04,Seasonal rainfall zone reference grid
+data/external/stations.txt,external,Git,0.03,Station reference data
+data/external/temperature_humidity_zones_grid.nc,external,Git,0.06,Temperature and humidity zone reference grid
