@@ -31,4 +31,3 @@ Small processed metadata files are tracked directly in Git:
 | `data/processed/ines_selected_top25_features_aligned.txt` | Aligned top-25 feature list used by Phase 1 |
 | `data/processed/ines_selected_top25_features_feature_experiments.txt` | Feature-experiment top-25 feature list |
 
-The Phase 2 data-versioning direction is Git LFS for the current GitHub repository, with DVC as the next option once a shared remote storage location is selected.
